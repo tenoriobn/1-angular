@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { LivroProps } from './livro.type';
 
 @Component({
   selector: 'app-livro',
@@ -7,14 +8,9 @@ import { Component } from '@angular/core';
   styleUrl: './livro.css',
 })
 export class Livro {
-  alternarFavorito() {
-    this.livro.favorito = !this.livro.favorito;
-  }
+  livro = input.required<LivroProps>();
 
-  livro = {
-    titulo: 'As ondas',
-    autoria: 'Virginia Woolf',
-    favorito: false,
-    imagem: 'https://m.media-amazon.com/images/I/81D2d6LqZdS._AC_UF1000,1000_QL80_.jpg',
-  };
+  alternarFavorito() {
+    this.livro().favorito = !this.livro().favorito;
+  }
 }
