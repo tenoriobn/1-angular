@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Livro } from '../livro/livro';
-import { livros } from '../../mock-livros';
+import { GeneroLiterarioProps } from '../livro/livro.type';
 
 @Component({
   selector: 'app-genero-literario',
@@ -9,5 +9,5 @@ import { livros } from '../../mock-livros';
   styleUrl: './genero-literario.css',
 })
 export class GeneroLiterario {
-  livro = livros[0];
+  genero = input.required<GeneroLiterarioProps>();
 }
