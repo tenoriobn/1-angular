@@ -1,9 +1,10 @@
 import { Component, input } from '@angular/core';
 import { LivroProps } from './livro.type';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-livro',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './livro.html',
   styleUrl: './livro.css',
 })
@@ -12,5 +13,9 @@ export class Livro {
 
   alternarFavorito() {
     this.livro().favorito = !this.livro().favorito;
+  }
+
+  ngOnInit() {
+    console.log('aqui:', this.livro().genero);
   }
 }
